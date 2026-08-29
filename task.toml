@@ -1,0 +1,25 @@
+id = "generic.parse-port"
+version = 1
+adapter = "generic_code"
+instruction_path = "instruction.md"
+workdir = "/workspace"
+
+[environment]
+type = "dockerfile"
+dockerfile = "environment/Dockerfile"
+
+[agent]
+timeout_seconds = 300
+network_policy = "unrestricted"
+
+[verifier]
+tests_path = "tests"
+command = "WORKDIR=/workspace bash /tests/test.sh"
+reward_path = "/logs/verifier/reward.json"
+report_path = "/logs/verifier/report.json"
+
+[limits]
+cpu = 1
+memory_mb = 512
+disk_mb = 1024
+verifier_timeout_seconds = 60
